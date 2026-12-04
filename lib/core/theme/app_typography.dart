@@ -1,57 +1,32 @@
 import 'package:flutter/material.dart';
 
 abstract final class AppTypography {
-  static const String headingFont = 'Cairo';
-  static const String bodyFont = 'Tajawal';
+  static TextTheme build({
+    required String headingFont,
+    required String bodyFont,
+  }) {
+    TextStyle heading(double size, double line, FontWeight weight) => TextStyle(
+      fontFamily: headingFont,
+      fontSize: size,
+      height: line / size,
+      fontWeight: weight,
+    );
+    TextStyle body(double size, double line, FontWeight weight) => TextStyle(
+      fontFamily: bodyFont,
+      fontSize: size,
+      height: line / size,
+      fontWeight: weight,
+    );
 
-  static const TextTheme textTheme = TextTheme(
-    displayMedium: TextStyle(
-      fontFamily: headingFont,
-      fontSize: 28,
-      height: 38 / 28,
-      fontWeight: FontWeight.w700,
-    ),
-    headlineLarge: TextStyle(
-      fontFamily: headingFont,
-      fontSize: 22,
-      height: 32 / 22,
-      fontWeight: FontWeight.w700,
-    ),
-    headlineMedium: TextStyle(
-      fontFamily: headingFont,
-      fontSize: 18,
-      height: 26 / 18,
-      fontWeight: FontWeight.w700,
-    ),
-    titleMedium: TextStyle(
-      fontFamily: headingFont,
-      fontSize: 16,
-      height: 24 / 16,
-      fontWeight: FontWeight.w600,
-    ),
-    bodyLarge: TextStyle(
-      fontFamily: bodyFont,
-      fontSize: 16,
-      height: 26 / 16,
-      fontWeight: FontWeight.w400,
-    ),
-    bodyMedium: TextStyle(
-      fontFamily: bodyFont,
-      fontSize: 14,
-      height: 22 / 14,
-      fontWeight: FontWeight.w400,
-    ),
-    labelLarge: TextStyle(
-      fontFamily: headingFont,
-      fontSize: 14,
-      height: 20 / 14,
-      fontWeight: FontWeight.w600,
-    ),
-    labelSmall: TextStyle(
-      fontFamily: bodyFont,
-      fontSize: 12,
-      height: 18 / 12,
-      fontWeight: FontWeight.w500,
-    ),
-  );
+    return TextTheme(
+      displayMedium: heading(28, 38, FontWeight.w700),
+      headlineLarge: heading(22, 32, FontWeight.w700),
+      headlineMedium: heading(18, 26, FontWeight.w700),
+      titleMedium: heading(16, 24, FontWeight.w600),
+      bodyLarge: body(16, 26, FontWeight.w400),
+      bodyMedium: body(14, 22, FontWeight.w400),
+      labelLarge: heading(14, 20, FontWeight.w600),
+      labelSmall: body(12, 18, FontWeight.w500),
+    );
+  }
 }
