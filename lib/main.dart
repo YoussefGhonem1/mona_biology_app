@@ -10,7 +10,7 @@ Future<void> main() async {
   await configureDependencies();
 
   // لو الجلسة أو الجهاز اتبدلوا، رجّع الطالب للدخول.
-  // (لاحقًا هنوديه لشاشة الجهاز بدل الدخول.)
+  // (لاحقًا هنوديه لشاشة الجهاز بدل الدخول. م)
   getIt<SessionEvents>().stream.listen((_) {
     getIt<GoRouter>().go(AppRoutes.login);
   });
