@@ -1,26 +1,36 @@
 import 'package:go_router/go_router.dart';
+import 'package:mona_biology_app/core/router/app_routes.dart';
 import 'package:mona_biology_app/core/widgets/placeholder_page.dart';
 import 'package:mona_biology_app/core/widgets/widget_gallery_page.dart';
+import 'package:mona_biology_app/features/auth/presentation/login_screen.dart';
 
-abstract final class AppRoutes {
-  static const String splash = '/splash';
-  static const String login = '/login';
-  static const String home = '/home';
-  static const String gallery = '/gallery';
-}
+export 'package:mona_biology_app/core/router/app_routes.dart';
 
-/// الـ gallery للتطوير بس. في prod مش بتتسجل.
+const String _start = String.fromEnvironment('START');
+
+/// المعرض للتطوير بس: شغّله بـ --dart-define=START=gallery
 GoRouter createRouter({bool enableGallery = false}) {
   return GoRouter(
-    initialLocation: enableGallery ? AppRoutes.gallery : AppRoutes.splash,
+    initialLocation: enableGallery && _start == 'gallery'
+        ? AppRoutes.gallery
+        : AppRoutes.splash,
     routes: [
+      // مؤقت لحد ما نعمل شاشة Splash الحقيقية.
       GoRoute(
         path: AppRoutes.splash,
-        builder: (context, state) => const PlaceholderPage('Splash'),
+        redirect: (context, state) => AppRoutes.login,
       ),
       GoRoute(
         path: AppRoutes.login,
-        builder: (context, state) => const PlaceholderPage('Login'),
+        builder: (context, state) => const LoginScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.register,
+        builder: (context, state) => const PlaceholderPage('Register'),
+      ),
+      GoRoute(
+        path: AppRoutes.forgotPassword,
+        builder: (context, state) => const PlaceholderPage('Forgot password'),
       ),
       GoRoute(
         path: AppRoutes.home,

@@ -57,11 +57,7 @@ class AppStateView extends StatelessWidget {
 }
 
 class AppErrorView extends StatelessWidget {
-  const new({
-    this.message = AppStrings.errorGeneric,
-    this.onRetry,
-    super.key,
-  });
+  const new({this.message = AppStrings.errorGeneric, this.onRetry, super.key});
 
   final String message;
   final VoidCallback? onRetry;
