@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:mona_biology_app/core/di/injection.dart';
 import 'package:mona_biology_app/core/network/session_events.dart';
 import 'package:mona_biology_app/core/router/app_router.dart';
+import 'package:mona_biology_app/core/theme/app_theme.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -33,6 +34,9 @@ class App extends StatelessWidget {
         GlobalCupertinoLocalizations.delegate,
       ],
       routerConfig: getIt<GoRouter>(),
+      theme: AppTheme.light(),
+      darkTheme: AppTheme.dark(),
+      themeMode: ThemeMode.light,
     );
   }
 }
