@@ -15,3 +15,12 @@ abstract final class AppRadius {
   static const double xl = 24;
   static const double full = 9999;
 }
+
+abstract final class AppSizes {
+  static const double buttonHeight = 48;
+  static const double iconSm = 14;
+  static const double iconMd = 20;
+  static const double iconXl = 48;
+  static const double progressHeight = 6;
+  static const double skeletonItem = 88;
+}

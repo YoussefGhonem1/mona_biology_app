@@ -1,15 +1,18 @@
 import 'package:go_router/go_router.dart';
 import 'package:mona_biology_app/core/widgets/placeholder_page.dart';
+import 'package:mona_biology_app/core/widgets/widget_gallery_page.dart';
 
 abstract final class AppRoutes {
-  static const splash = '/splash';
-  static const login = '/login';
-  static const home = '/home';
+  static const String splash = '/splash';
+  static const String login = '/login';
+  static const String home = '/home';
+  static const String gallery = '/gallery';
 }
 
-GoRouter createRouter() {
+/// الـ gallery للتطوير بس. في prod مش بتتسجل.
+GoRouter createRouter({bool enableGallery = false}) {
   return GoRouter(
-    initialLocation: AppRoutes.splash,
+    initialLocation: enableGallery ? AppRoutes.gallery : AppRoutes.splash,
     routes: [
       GoRoute(
         path: AppRoutes.splash,
@@ -23,6 +26,11 @@ GoRouter createRouter() {
         path: AppRoutes.home,
         builder: (context, state) => const PlaceholderPage('Home'),
       ),
+      if (enableGallery)
+        GoRoute(
+          path: AppRoutes.gallery,
+          builder: (context, state) => const WidgetGalleryPage(),
+        ),
     ],
   );
 }
